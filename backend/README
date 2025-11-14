@@ -1,0 +1,11 @@
+For Linux
+
+docker build -t nanipinninti:network-backend .
+
+docker run -p 5000:3000 \
+  --add-host=host.docker.internal:host-gateway \
+  -e DB_URL=host.docker.internal \
+  -e BACKEND_URL_2=http://backend_2:3000 \
+  --network backend_network \
+  --name backend \
+  nanipinninti:network-backend
